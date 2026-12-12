@@ -1,15 +1,213 @@
+/* =========================================================
+   VARIABEL WARNA TEMA 4 WARNA GOOGLE & INTERPOLASI MODERN
+   ========================================================= */
+:root {
+  --g-blue: #4285f4;
+  --g-blue-text: #1967d2;
+  --g-blue-soft: #e8f0fe;
+
+  --g-red: #ea4335;
+  --g-red-text: #c5221f;
+  --g-red-soft: #fce8e6;
+
+  --g-yellow: #fbbc04;
+  --g-yellow-text: #7a4f01;
+  --g-yellow-soft: #fef7e0;
+
+  --g-green: #34a853;
+  --g-green-text: #137333;
+  --g-green-soft: #e6f4ea;
+
+  --g-ink: #202124;
+  --g-muted: #4a4e54;
+  --g-border: #dadce0;
+
+  --in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
 /* Memberi jarak atas saat klik menu navigasi agar tidak tertutup navbar sticky */
 html {
-  scroll-padding-top: 80px;
+  scroll-padding-top: 84px;
+  scroll-behavior: smooth;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Mengatur font utama halaman */
 body {
   font-family: 'Inter', sans-serif;
+  color: var(--g-ink);
+  background-color: #ffffff;
 }
 
 /* =========================================================
-   AREA KREASI CSS TAMBAHAN
-   Kamu bebas menambahkan aturan CSS sendiri di bawah sini
-   (Contoh: efek smooth scroll, warna background kustom, dll)
+   AKSESIBILITAS: SKIP LINK, VISUALLY HIDDEN & FOCUS RING
    ========================================================= */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background-color: var(--g-blue-text);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(25, 103, 210, 0.25);
+}
+
+:where(a:any-link, button):focus-visible {
+  outline: 3px solid var(--g-blue-text);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   ELEMEN HIASAN TEMA GOOGLE (CSS GRADIENTS & LAYERED SHADOW)
+   ========================================================= */
+
+/* Garis 4 warna Google menggunakan hard-stop linear-gradient */
+.google-strip {
+  height: 4px;
+  background: linear-gradient(to right,
+      var(--g-blue) 0 25%,
+      var(--g-red) 25% 50%,
+      var(--g-yellow) 50% 75%,
+      var(--g-green) 75% 100%);
+}
+
+/* Pola titik halus berbasis radial-gradient di sekitar foto profil */
+.google-dots-pattern {
+  --dot-gap: 14px;
+  --dot-radius: 2px;
+  --dot-layer: radial-gradient(circle,
+      color-mix(in oklab, var(--g-blue) 28%, transparent) var(--dot-radius),
+      transparent calc(var(--dot-radius) + 1px));
+  background:
+    var(--dot-layer) 0 0,
+    radial-gradient(circle,
+      color-mix(in oklab, var(--g-yellow) 36%, transparent) var(--dot-radius),
+      transparent calc(var(--dot-radius) + 1px)) var(--dot-gap) var(--dot-gap);
+  background-size: calc(var(--dot-gap) * 2) calc(var(--dot-gap) * 2);
+}
+
+/* Latar belakang lembut untuk section bergantian */
+.section-tint-blue {
+  background: linear-gradient(180deg var(--in-oklab),
+      color-mix(in oklab, var(--g-blue-soft) 55%, #ffffff) 0%,
+      #f8faff 100%);
+}
+
+.section-tint-warm {
+  background: linear-gradient(180deg var(--in-oklab),
+      color-mix(in oklab, var(--g-yellow-soft) 40%, #ffffff) 0%,
+      color-mix(in oklab, var(--g-green-soft) 28%, #ffffff) 100%);
+}
+
+/* Kartu dengan bayangan berlapis & transisi halus */
+.g-card {
+  box-shadow:
+    0 1px 2px rgba(60, 64, 67, 0.08),
+    0 4px 12px rgba(60, 64, 67, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.g-card:hover {
+  box-shadow:
+    0 2px 6px rgba(60, 64, 67, 0.12),
+    0 10px 24px rgba(60, 64, 67, 0.08);
+}
+
+/* Bingkai foto profil dengan ring 4 warna halus */
+.profile-ring {
+  padding: 4px;
+  background: conic-gradient(from 45deg,
+      var(--g-blue) 0 25%,
+      var(--g-red) 25% 50%,
+      var(--g-yellow) 50% 75%,
+      var(--g-green) 75% 100%);
+  box-shadow:
+    0 8px 24px rgba(66, 133, 244, 0.14),
+    0 2px 8px rgba(60, 64, 67, 0.08);
+}
+
+/* Animasi mengambang halus hanya jika user tidak memilih reduced motion */
+@keyframes float-gentle {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.decor-float {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .g-card {
+    transition: transform 0.22s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .g-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .decor-float {
+    animation: float-gentle 5s ease-in-out infinite;
+  }
+
+  .decor-float-delay {
+    animation: float-gentle 6s ease-in-out 1.2s infinite;
+  }
+}
+
+/* =========================================================
+   DUKUNGAN FORCED COLORS MODE (HIGH CONTRAST)
+   ========================================================= */
+@media (forced-colors: active) {
+  .google-strip {
+    background: Highlight;
+  }
+
+  .google-dots-pattern {
+    background: none;
+  }
+
+  .profile-ring {
+    background: none;
+    border: 2px solid CanvasText;
+  }
+
+  .g-card {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

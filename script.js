@@ -18,3 +18,17 @@ mobileLinks.forEach(function (link) {
 // =========================================================
 // Tulis kode JavaScript tambahan kamu di bawah baris ini
 // =========================================================
+
+// 3. Tahun hak cipta otomatis di Footer
+const yearEl = document.getElementById("year");
+if (yearEl) {
+  yearEl.textContent = new Date().getFullYear();
+}
+
+// 4. Tombol alert sapaan di Hero
+const greetBtn = document.getElementById("greetBtn");
+if (greetBtn) {
+  greetBtn.addEventListener("click", function () {
+    alert("Halo! Terima kasih sudah mengunjungi portofolio Farel.");
+  });
+}
