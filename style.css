@@ -1,0 +1,15 @@
+/* Memberi jarak atas saat klik menu navigasi agar tidak tertutup navbar sticky */
+html {
+  scroll-padding-top: 80px;
+}
+
+/* Mengatur font utama halaman */
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* =========================================================
+   AREA KREASI CSS TAMBAHAN
+   Kamu bebas menambahkan aturan CSS sendiri di bawah sini
+   (Contoh: efek smooth scroll, warna background kustom, dll)
+   ========================================================= */
